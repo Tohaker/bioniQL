@@ -1,1 +1,1 @@
-export const DB_HOSTNAME = "http://localhost:3000";
+export const DB_HOSTNAME = "http://127.0.0.1:3000";
