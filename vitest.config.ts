@@ -1,3 +1,4 @@
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
@@ -8,8 +9,12 @@ export default defineConfig({
     include: ["tests/**/*.test.ts"],
   },
   resolve: {
-    alias: {
-      graphql: "graphql/index.js",
-    },
+    // Match Yoga's Node-resolved GraphQL module so GraphQLError identity is shared.
+    alias: [
+      {
+        find: /^graphql$/,
+        replacement: fileURLToPath(import.meta.resolve("graphql")),
+      },
+    ],
   },
 });
