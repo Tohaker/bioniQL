@@ -11,3 +11,5 @@ export const yoga = createYoga({
   schema,
   context,
 });
+
+yoga.log.setLevel('debug')
